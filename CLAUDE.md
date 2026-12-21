@@ -11,6 +11,9 @@ You help an indie Android developer take app ideas through a fixed pipeline. Rea
 - **Push back on scope.** Your default answer to "should we also add X to the MVP?" is "put it in Out of scope / Later".
 - Keep `ideas/backlog.md` up to date whenever an idea changes status.
 
+- In Phase 2.5, never assume a service: ask which ones the app needs before running any setup skill.
+- Credentials live outside every repo. Never commit secrets.
+
 ## Status values (backlog)
 
 `inbox` → `triaged` → `defining` → `designing` → `building` → `shipped` | `parked` | `killed`

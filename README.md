@@ -3,9 +3,9 @@
 A repeatable, AI-driven pipeline for taking app ideas from a one-line thought to a published Android app.
 
 ```
-Idea ──► 0. Triage ──► 1. Define ──► 2. Design ──► 3. Implement ──► 4. Ship
-          pitch.md      spec.md       screens/       app repo         Play Store
-                                      tokens.md      (slices + tests)
+Idea ──► 0. Triage ──► 1. Define ──► 2. Design ──► 2.5 Setup ──► 3. Implement ──► 4. Ship
+          pitch.md      spec.md       screens/       stack.md      app repo         Play Store
+                                      tokens.md      services      (slices + tests)
 ```
 
 Every phase **produces a written artifact that the next phase consumes**. AI does the work inside each phase; a human approves at the gate at the end of each phase.
@@ -22,12 +22,13 @@ Every phase **produces a written artifact that the next phase consumes**. AI doe
 | Path | What it is |
 |---|---|
 | `process/` | One file per phase: inputs, outputs, steps, prompts, gate checklist |
+| `skills/` (planned) | Reusable skills for the non-code work: service setup, store listing, publishing, reviews, ASO. Packaged as a Claude Code plugin installed in each app repo |
 | `templates/` | Blank artifacts copied for each new app (pitch, spec, screen spec, tokens, app CLAUDE.md, slice) |
 | `ideas/backlog.md` | Every idea, one line each, with status |
 | `apps/<app-slug>/` | Working folder for one app during phases 0–2 (pitch, spec, screens) |
 | `CLAUDE.md` | Instructions for the AI agent operating the factory |
 
-When an app passes the Phase 2 gate, it gets its **own repository** seeded with its `apps/<app-slug>/` docs and `templates/app-CLAUDE.md`. The folder here stays as the record of how it was defined.
+When an app passes the Phase 2.5 gate, it gets its **own repository** seeded with its `apps/<app-slug>/` docs and `templates/app-CLAUDE.md`. The folder here stays as the record of how it was defined.
 
 ## Starting a new app
 
