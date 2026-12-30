@@ -22,6 +22,10 @@ Kotlin · Jetpack Compose · Material 3 · Hilt · Room · Navigation Compose ·
 - Strings in `strings.xml`, never hardcoded
 - No new dependency without asking
 
+## Analytics
+- All tracking goes through the `AnalyticsTracker` interface. Never call PostHog or Firebase directly from features.
+- Implementation follows the factory analytics standard (`apps-factory/process/02.5-setup.md`): PostHog always initialized but opted out, automatic capture off; events sent to PostHog only when the Remote Config flag `analytics_posthog_enabled` is true (bundled default `true`; first-launch fetch on the splash screen with a 1.5 s timeout) and the user has consented. Firebase Analytics receives every event.
+
 ## Commands
 ```bash
 ./gradlew build                 # compile everything
