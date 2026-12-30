@@ -2,6 +2,9 @@
 
 Changes to the factory process itself.
 
+## 0.3.1 (2026-12-30)
+- Analytics: PostHog is now initialized only after the flag resolves, and only if the flag is true and the user consented (replaces "always initialized, opted out"). Early events are queued in memory; flag changes apply on the next launch.
+
 ## 0.3 (2026-12-30)
 - Analytics standard decided: PostHog (EU, one project per app, billing limits at $0) + Firebase Analytics. PostHog sampling through a Remote Config flag checked at track time, default `true`, first-launch fetch on the splash screen with a 1.5 s timeout; SDK always initialized but opted out with automatic capture off.
 - App template: `AnalyticsTracker` rules added.

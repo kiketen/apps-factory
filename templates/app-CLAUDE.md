@@ -24,7 +24,7 @@ Kotlin · Jetpack Compose · Material 3 · Hilt · Room · Navigation Compose ·
 
 ## Analytics
 - All tracking goes through the `AnalyticsTracker` interface. Never call PostHog or Firebase directly from features.
-- Implementation follows the factory analytics standard (`apps-factory/process/02.5-setup.md`): PostHog always initialized but opted out, automatic capture off; events sent to PostHog only when the Remote Config flag `analytics_posthog_enabled` is true (bundled default `true`; first-launch fetch on the splash screen with a 1.5 s timeout) and the user has consented. Firebase Analytics receives every event.
+- Implementation follows the factory analytics standard (`apps-factory/process/02.5-setup.md`): PostHog is initialized only after the Remote Config flag `analytics_posthog_enabled` resolves on the splash screen (bundled default `true`; first-launch fetch with a 1.5 s timeout), and only if the flag is true and the user has consented. Events before that are queued in memory and flushed or dropped. Flag changes apply on the next launch. Automatic capture off. Firebase Analytics receives every event.
 
 ## Commands
 ```bash
